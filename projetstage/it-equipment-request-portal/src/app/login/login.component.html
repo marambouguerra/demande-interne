@@ -1,0 +1,78 @@
+<div class="page-container">
+  <div class="login-box">
+    <!-- LEFT: white form panel -->
+    <div class="form-section">
+      <h2>Login</h2>
+      <p class="subtitle">Login to your account.</p>
+
+      <!-- Template-driven form with validation -->
+      <form #f="ngForm" (ngSubmit)="onSubmit(f)">
+        <div class="input-group" [class.error]="f.submitted && f.controls['email']?.invalid">
+          <label for="email">E-mail Address</label>
+          <input
+            type="email"
+            id="email"
+            name="email"
+            placeholder="Enter your email"
+            required
+            [(ngModel)]="model.email"
+            #email="ngModel"
+          />
+          <div *ngIf="email?.invalid && (email?.touched || f.submitted)" class="error-message">
+            Please enter a valid email address.
+          </div>
+        </div>
+
+        <div class="input-group" [class.error]="f.submitted && f.controls['password']?.invalid">
+          <label for="password">Password</label>
+          <input
+            type="password"
+            id="password"
+            name="password"
+            placeholder="Enter your password"
+            required
+            [(ngModel)]="model.password"
+            #password="ngModel"
+          />
+          <div *ngIf="password?.invalid && (password?.touched || f.submitted)" class="error-message">
+            Password is required.
+          </div>
+        </div>
+
+        <!-- Success & error messages -->
+        <div *ngIf="success" class="alert alert-success">
+          {{ success }}
+        </div>
+        <div *ngIf="error" class="alert alert-danger">
+          {{ error }}
+        </div>
+
+        <!-- Submit button disabled until form is valid -->
+        <button
+          type="submit"
+          class="signin-button"
+          [disabled]="f.invalid"
+        >
+          Sign In
+        </button>
+      </form>
+
+      <p class="footer-text">
+        Don’t have an account yet?
+        <a
+          [routerLink]="['/register']"
+          [queryParams]="{ role: role }"
+        >Join</a>
+      </p>
+    </div>
+
+    <!-- RIGHT: blue info panel -->
+    <div class="info-section">
+      <h3>IT &amp; Equipment Request Portal</h3>
+      <p>
+        Efficiently manage hardware requests, report technical issues, and track
+        resolutions across departments.
+      </p>
+    </div>
+  </div>
+</div>

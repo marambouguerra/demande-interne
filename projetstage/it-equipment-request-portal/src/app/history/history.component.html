@@ -1,0 +1,70 @@
+<app-admin-info-home></app-admin-info-home>
+
+<div class="header-row">
+  <h2 class="title">Requests Overview</h2>
+  <div class="controls">
+    <input
+      type="text"
+      class="search-box"
+      placeholder="Search…"
+      [(ngModel)]="searchTerm"
+      (ngModelChange)="onSearch()"
+    />
+
+    <select [(ngModel)]="selectedtype" (ngModelChange)="onFilterChange()" class="filter-select">
+      <option value="">All Types</option>
+      <option value="Purchase">Purchase</option>
+      <option value="Repair">Repair</option>
+      <option value="Software">Software</option>
+    </select>
+    <div class="date-filter">
+      <label for="requestDate">Request Date:</label>
+      <input
+        type="date"
+        class="filter-date"
+        [(ngModel)]="selectedRequestDate"
+        (ngModelChange)="onFilterChange()"
+      />
+    </div>
+    <div class="date-filter">
+      <label for="expectedDate">Expected Date:</label>
+      <input
+        type="date"
+        class="filter-date"
+        [(ngModel)]="selectedDoneDate"
+        (ngModelChange)="onFilterChange()"
+      />
+    </div>
+    <button class="btn reset-btn" (click)="resetFilters()">Reset Filters</button>
+  </div>
+</div>
+
+<div class="history-container">
+  <table class="history-table">
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Request Date</th>
+        <th>Type</th>
+        <th>Item/Equipment</th>
+        <th>Status</th>
+        <th>Done Date</th>
+        <th>Duration</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let historyItem of filteredResolvedRequests; let i = index">
+       <td>{{ i + 1 }}</td>
+        <td>{{ historyItem.created_at | date: 'yyyy-MM-dd' }}</td>
+        <td>{{ historyItem.request_type }}</td>
+        <td>{{ historyItem.item }}</td>
+        <td>{{ historyItem.status }}</td>
+        <td>{{ historyItem.done_date | date: 'yyyy-MM-dd' }}</td>
+        <td>{{ historyItem.duration }} days</td>
+      </tr>
+      <tr *ngIf="filteredResolvedRequests.length === 0">
+        <td colspan="7" class="empty-row">No resolved history available</td>
+      </tr>
+    </tbody>
+  </table>
+</div>

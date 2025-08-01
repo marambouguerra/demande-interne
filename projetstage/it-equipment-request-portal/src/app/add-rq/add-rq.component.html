@@ -1,0 +1,89 @@
+<!-- src/app/add-rq/add-rq.component.html -->
+<div class="add-container">
+  <button class="back-btn" (click)="onBack()">
+    ← Back
+  </button>
+
+  <h2><i class="fa fa-book-open"></i> Add Request</h2>
+  <p class="subtitle">
+    Use this form to report an issue or request hardware/software support.
+    Tell us what you need — our team will handle it as quickly as possible.
+  </p>
+
+  <form #f="ngForm" (ngSubmit)="onSubmit()">
+    <!-- TYPE & ITEM ROW -->
+    <div class="row">
+      <div class="input-group">
+        <label for="request_type">Type</label>
+        <select
+          id="request_type"
+          name="request_type"
+          required
+          [(ngModel)]="requestForm.request_type"
+        >
+          <option value="" disabled>Select type</option>
+          <option *ngFor="let t of types" [value]="t">{{ t }}</option>
+        </select>
+      </div>
+      <div class="input-group">
+        <label for="item">Item/Equipment</label>
+        <input
+          id="item"
+          name="item"
+          type="text"
+          required
+          [(ngModel)]="requestForm.item"
+          placeholder="Enter item or equipment"
+        />
+      </div>
+    </div>
+
+    <!-- EXPECTED DATE ROW -->
+    <div class="row">
+      <div class="input-group">
+        <label for="expected_date">Expected Date</label>
+        <input
+  id="expected_date"
+  name="expected_date"
+  type="date"
+  required
+  [min]="today"
+  [(ngModel)]="requestForm.expected_date"
+/>
+      </div>
+    </div>
+
+    <!-- DESCRIPTION ROW -->
+    <div class="row">
+      <div class="input-group full">
+        <label for="description">Description</label>
+        <textarea
+          id="description"
+          name="description"
+          rows="6"
+          required
+          [(ngModel)]="requestForm.description"
+          placeholder="Enter details..."
+        ></textarea>
+      </div>
+    </div>
+
+    <!-- BUTTONS -->
+    <div class="button-row">
+      <button
+        type="submit"
+        class="btn submit-btn"
+        [disabled]="f.invalid"
+      >
+        Submit
+      </button>
+      <button
+        type="button"
+        class="btn reset-btn"
+        (click)="onReset()"
+      >
+        Reset
+      </button>
+    </div>
+  </form>
+</div>

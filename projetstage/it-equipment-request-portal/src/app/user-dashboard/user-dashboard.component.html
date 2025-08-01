@@ -1,0 +1,47 @@
+<div class="container">
+<nav class="tabs">
+  <div class="left-tabs">
+    <a routerLink="/user-request" routerLinkActive="active" class="tab">Requests</a>
+    <a routerLink="/user-dashboard" routerLinkActive="active" class="tab">Dashboard</a>
+  </div>
+  <div class="right-logout">
+    <a routerLink="/home" class="tab logout">Logout</a>
+  </div>
+</nav>
+  <div class="dashboard-container">
+    <h2>📊 Dashboard</h2>
+
+    <div class="stat-box total">
+      <p>Total Requests: <strong>{{ total }}</strong></p>
+    </div>
+
+    <div class="stat-box done">
+      <p>✅ resolved: {{ done }} ({{ percentDone }}%)</p>
+    </div>
+
+    <div class="stat-box pending">
+      <p>⏳ Pending: {{ pending }} ({{ percentPending }}%)</p>
+    </div>
+
+    <div class="stat-box inprogress">
+      <p>🔄 In Progress: {{ inprogress }} ({{ percentInProgress }}%)</p>
+    </div>
+
+    <div class="stat-box today">
+      <p>📅 Requests Today: <strong>{{ today }}</strong></p>
+    </div>
+
+    <div class="stat-box month">
+      <p>📆 Requests This Month: <strong>{{ thisMonth }}</strong></p>
+    </div>
+
+    <div class="stat-box type">
+      <p>📊 Requests by Type:</p>
+      <ul>
+        <li *ngFor="let item of byType">
+          {{ item.request_type }}: {{ item.count }}
+        </li>
+      </ul>
+    </div>
+  </div>
+</div>

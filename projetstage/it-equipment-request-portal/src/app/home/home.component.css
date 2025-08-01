@@ -1,0 +1,90 @@
+.home-container {
+  background-color: white; /* White background for the whole page */
+  padding: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+.blue-box {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #1f498d; /* Blue background for the box */
+  color: white;
+  padding: 40px 60px;
+  border-radius: 20px; /* Rounded corners for the blue box */
+  width: 80%; /* Adjusted to fit the screen */
+}
+
+.text-section {
+  flex: 1;
+  max-width: 50%;
+  text-align: left;
+  padding-right: 20px;
+}
+
+.text-section h1 {
+  font-size: 3rem;
+  margin-bottom: 20px;
+  font-weight: 600;
+  letter-spacing: 2px;
+}
+
+.text-section p {
+  font-size: 1.2rem;
+  margin-bottom: 30px;
+}
+
+.role-buttons {
+  display: flex;
+  gap: 30px;
+  margin-top: 40px; /* Space between text and buttons */
+}
+
+.role-button {
+  padding: 15px 30px;
+  font-size: 1.2rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border-radius: 5px;
+  text-align: center;
+}
+
+.role-button:first-child {
+  background-color: #ff9c00; /* Orange background for Administrator */
+  color: white;
+  border: none;
+  box-shadow: 0px 5px 15px rgba(0, 0, 0, 0.2); /* Adding shadow */
+}
+
+.role-button:hover {
+  transform: scale(1.05); /* Slight scaling on hover */
+}
+
+.role-button:last-child {
+  background-color: rgba(255, 255, 255, 0);
+  color: #ffffff; /* Dark blue text for User */
+  border: 2px solid #ffffff; /* Blue border */
+}
+
+.role-button:last-child:hover {
+  background-color: #c7c2c200; /* Light grey on hover for User button */
+}
+
+
+.image-section {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  padding-left: 50px;
+}
+
+.image-illustration {
+  width: 100%;
+  max-width: 500px;
+  height: auto;
+}

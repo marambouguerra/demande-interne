@@ -1,0 +1,164 @@
+<div class="page-container">
+  <div class="register-box">
+    <!-- LEFT: blue info panel -->
+    <div class="info-section">
+      <h3>IT &amp; Equipment Request Portal</h3>
+      <p>
+        Efficiently manage hardware requests, report technical issues, and track
+        resolutions across departments.
+      </p>
+    </div>
+
+    <!-- RIGHT: white form panel -->
+    <div class="form-section">
+      <h2>Welcome to MatRequest</h2>
+      <p class="subtitle">Register your account</p>
+
+      <!-- Angular template-driven form -->
+      <form #f="ngForm" (ngSubmit)="onSubmit()">
+        <div class="row">
+          <div class="input-group" [class.error]="f.submitted && f.controls['first_name']?.invalid">
+            <label for="firstName">First Name</label>
+            <input
+              type="text"
+              id="firstName"
+              name="first_name"
+              placeholder="Enter your first name"
+              required
+              [(ngModel)]="model.first_name"
+              #firstName="ngModel"
+              pattern="^[A-Za-z]+$"
+            />
+            <div *ngIf="firstName?.invalid && (firstName?.touched || f.submitted)" class="error-message">
+              Please enter a valid first name (letters only).
+            </div>
+          </div>
+
+          <div class="input-group" [class.error]="f.submitted && f.controls['last_name']?.invalid">
+            <label for="lastName">Last Name</label>
+            <input
+              type="text"
+              id="lastName"
+              name="last_name"
+              placeholder="Enter your last name"
+              required
+              [(ngModel)]="model.last_name"
+              #lastName="ngModel"
+              pattern="^[A-Za-z]+$"
+            />
+            <div *ngIf="lastName?.invalid && (lastName?.touched || f.submitted)" class="error-message">
+              Please enter a valid last name (letters only).
+            </div>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="input-group" [class.error]="f.submitted && f.controls['email']?.invalid">
+            <label for="email">E-mail Address</label>
+            <input
+              type="email"
+              id="email"
+              name="email"
+              placeholder="Enter your email"
+              required
+              [(ngModel)]="model.email"
+              #email="ngModel"
+            />
+            <div *ngIf="email?.invalid && (email?.touched || f.submitted)" class="error-message">
+              Please enter a valid email address.
+            </div>
+          </div>
+
+          <div class="input-group" [class.error]="f.submitted && f.controls['phone']?.invalid">
+            <label for="phone">Phone Number</label>
+            <input
+              type="tel"
+              id="phone"
+              name="phone"
+              placeholder="Enter your phone number"
+              required
+              [(ngModel)]="model.phone"
+              #phone="ngModel"
+              pattern="^\d{8}$"
+            />
+            <div *ngIf="phone?.invalid && (phone?.touched || f.submitted)" class="error-message">
+              Phone number must be exactly 8 digits.
+            </div>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="input-group" [class.error]="f.submitted && f.controls['password']?.invalid">
+            <label for="password">Password</label>
+            <input
+              type="password"
+              id="password"
+              name="password"
+              placeholder="Enter your password"
+              required
+              [(ngModel)]="model.password"
+              #password="ngModel"
+            />
+            <div *ngIf="password?.invalid && (password?.touched || f.submitted)" class="error-message">
+              Password is required.
+            </div>
+          </div>
+
+          <div class="input-group" [class.error]="f.submitted && f.controls['department']?.invalid">
+            <label for="department">Department</label>
+            <select
+              id="department"
+              name="department"
+              required
+              [(ngModel)]="model.department"
+              #department="ngModel"
+            >
+              <option value="" disabled>Select department</option>
+              <option *ngFor="let dep of departments" [value]="dep">{{ dep }}</option>
+            </select>
+            <div *ngIf="department?.invalid && (department?.touched || f.submitted)" class="error-message">
+              Please select a department.
+            </div>
+          </div>
+        </div>
+
+        <div class="checkbox-group">
+          <label>
+            <input
+              type="checkbox"
+              name="terms"
+              required
+              [(ngModel)]="model.terms"
+              #terms="ngModel"
+            />
+            I agree to the Terms &amp; Privacy Policy
+          </label>
+          <div *ngIf="terms?.invalid && (terms?.touched || f.submitted)" class="error-message">
+            You must agree to the Terms & Privacy Policy.
+          </div>
+        </div>
+
+        <!-- Success & error messages -->
+        <div *ngIf="success" class="alert alert-success">
+          {{ success }}
+        </div>
+        <div *ngIf="error" class="alert alert-danger">
+          {{ error }}
+        </div>
+
+        <button
+          type="submit"
+          class="submit-button"
+          [disabled]="f.invalid"
+        >
+          Create Account
+        </button>
+      </form>
+
+      <p class="footer-text">
+        Already have an account?
+        <a routerLink="/login">Log In</a>
+      </p>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,23 @@
+.welcome-banner {
+  display: flex;
+  align-items: center;
+  background-color: #0c2e83;
+  color: white;
+  padding: 30px;
+  border-radius: 15px;
+  
+}
+
+.banner-img {
+  width: 300px;
+  height: auto;
+}
+
+.banner-text h2 {
+  font-size: 2rem;
+  margin: 0;
+}
+
+.highlight {
+  color: #ffbe00;
+}

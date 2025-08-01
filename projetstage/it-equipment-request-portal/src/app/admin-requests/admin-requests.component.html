@@ -1,0 +1,43 @@
+<app-admin-info-home></app-admin-info-home>
+<app-request-filters
+  (filtersChanged)="onFiltersChanged($event)"
+  (searchChanged)="onSearch($event)">
+</app-request-filters>
+
+<div class="admin-requests-container">
+  <table class="requests-table">
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Request Date</th>
+        <th>Type</th>
+        <th>Item/Equipment</th>
+        <th>Status</th>
+         <th>expected_date</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let req of requests; let i = index">
+        <td>{{ i + 1 }}</td>
+        <td>{{ req.created_at | date: 'yyyy-MM-dd' }}</td>
+        <td>{{ req.request_type }}</td>
+        <td>{{ req.item }}</td>
+        <td>{{ req.status }}</td>
+           <td>{{ req.expected_date | date: 'yyyy-MM-dd'  }}</td>
+       <td>
+  <div class="dropdown">
+    <button class="btn action-btn">Action ▼</button>
+    <div class="dropdown-content">
+      <a (click)="updateStatus(req.id, 'resolved')">resolved</a>
+      <a (click)="updateStatus(req.id, 'In Progress')">🔄In Progress</a>
+    </div>
+  </div>
+</td>
+      </tr>
+      <tr *ngIf="requests.length === 0">
+        <td colspan="6" class="empty-row">No requests to show</td>
+      </tr>
+    </tbody>
+  </table>
+</div>

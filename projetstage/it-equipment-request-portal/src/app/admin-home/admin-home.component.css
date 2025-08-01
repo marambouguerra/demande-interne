@@ -1,0 +1,42 @@
+.admin-home-container {
+  
+  font-family: 'Segoe UI', sans-serif;
+}
+
+.admin-header {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 10px;
+}
+
+.avatar {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+}
+
+.admin-name {
+  margin: 0;
+  font-size: 1.2rem;
+}
+
+.admin-role {
+  margin: 0;
+  color: gray;
+  font-size: 0.9rem;
+}
+
+.section-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 20px 0;
+  font-weight: bold;
+  font-size: 1.1rem;
+}
+
+.icon {
+  width: 20px;
+}
+

@@ -1,0 +1,38 @@
+<div class="admin-home-container">
+  <!-- Profile Header -->
+  <div class="admin-header">
+    <div class="left-info">
+      <img src="assets/avatar.png" alt="Admin Avatar" class="avatar" />
+      <div>
+   <h3 class="admin-firstname">{{ firstName }}</h3>
+<p class="admin-lastname">{{ lastName }}</p>
+
+      </div>
+    </div>
+
+    <div class="right-logout">
+      <button routerLink="/home" class="logout-btn">Logout</button>
+    </div>
+  </div>
+
+  <!-- Section Title -->
+  <div class="section-title">
+    <img src="assets/book-open.png" class="icon" />
+    <strong>requests Management</strong>
+  </div>
+
+  <!-- Navigation Buttons -->
+  <div class="nav-buttons">
+    <button routerLink="/admin-requests" routerLinkActive="active-nav-btn" [routerLinkActiveOptions]="{ exact: true }" class="nav-btn">
+      list of requests
+    </button>
+    
+    <button routerLink="/admin-history" routerLinkActive="active-nav-btn" [routerLinkActiveOptions]="{ exact: true }" class="nav-btn">
+      history
+    </button>
+    
+    <button routerLink="/admin-dashboard" routerLinkActive="active-nav-btn" [routerLinkActiveOptions]="{ exact: true }" class="nav-btn">
+      📊 Dashboard
+    </button>
+  </div>
+</div>

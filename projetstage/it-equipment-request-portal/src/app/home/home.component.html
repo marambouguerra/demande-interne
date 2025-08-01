@@ -1,0 +1,18 @@
+<div class="home-container">
+  <div class="blue-box">
+    <div class="text-section">
+      <h1>IT & Equipment Request Portal</h1>
+      <p>Efficiently manage hardware requests, report technical issues, and track resolutions across departments.</p>
+      <div class="role-buttons">
+        <button
+  class="role-button" routerLink="/login"[queryParams]="{ role: 'user' }">User</button>
+
+<button class="role-button" routerLink="/login" [queryParams]="{ role: 'admin' }">Administrator</button>
+      </div>
+    </div>
+    <div class="image-section">
+      <!-- Ensure this path matches the actual image path -->
+      <img src="assets/leave.png" alt="Illustration" class="image-illustration"/>
+    </div>
+  </div>
+</div>

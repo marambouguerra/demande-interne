@@ -1,0 +1,96 @@
+<div class="container">
+<nav class="tabs">
+  <div class="left-tabs">
+    <a routerLink="/user-request" routerLinkActive="active" class="tab">Requests</a>
+    <a routerLink="/user-dashboard" routerLinkActive="active" class="tab">Dashboard</a>
+  </div>
+  <div class="right-logout">
+    <a routerLink="/home" class="tab logout">Logout</a>
+  </div>
+</nav>
+
+  <!-- Header + Search + Buttons -->
+  <div class="header-row">
+    <h2 class="title">
+      IT &amp; <span class="highlight">Hardware</span><br />
+      Requests Overview
+    </h2>
+
+    <div class="controls">
+      <!-- Search -->
+      <input
+        type="text"
+        class="search-box"
+        placeholder="Search…"
+        [(ngModel)]="searchTerm"
+        (ngModelChange)="onSearch($event)"
+      />
+
+    <!-- Filter by Status -->
+<select [(ngModel)]="selectedStatus" (ngModelChange)="applyFilters()" class="filter-select">
+  <option value="">All Status</option>
+  <option value="Pending">Pending</option>
+  <option value="Resolved">Resolved</option>
+  <option value="inprogress">inprogress</option>
+</select>
+
+<!-- Filter by Type -->
+<select [(ngModel)]="selectedType" (ngModelChange)="applyFilters()" class="filter-select">
+  <option value="">All Types</option>
+  <option value="Purchase">Purchase</option>
+  <option value="Repair">Repair</option>
+  <option value="Software">Software</option>
+</select>
+
+<!-- Filter by Request Date -->
+<div class="date-filter">
+  <label for="requestDate">Request Date:</label>
+  <input id="requestDate" type="date" [(ngModel)]="selectedRequestDate" (ngModelChange)="applyFilters()" class="filter-date" />
+</div>
+
+<!-- Filter by Expected Date -->
+<div class="date-filter">
+  <label for="expectedDate">Expected Date:</label>
+  <input id="expectedDate" type="date" [(ngModel)]="selectedExpectedDate" (ngModelChange)="applyFilters()" class="filter-date" />
+</div>
+
+
+      <!-- Filter and Add Buttons -->
+       <button class="btn reset-btn" (click)="resetFilters()">Reset Filters</button>
+
+      <button class="btn add-btn" (click)="onAdd()">Add Request</button>
+    </div>
+  </div>
+
+  <!-- Table -->
+  <table class="requests-table">
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Request Date</th>
+        <th>Type</th>
+        <th>Item/Equipment</th>
+        <th>Status</th>
+        <th>Expected Date</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let req of filteredRequests; let i = index">
+        <td>{{ i + 1 }}</td>
+        <td>{{ req.created_at | date: 'yyyy-MM-dd' }}</td>
+        <td>{{ req.request_type }}</td>
+        <td>{{ req.item }}</td>
+        <td>{{ req.status }}</td>
+        <td>{{ req.expected_date | date: 'yyyy-MM-dd' }}</td>
+        <td>
+          <button class="btn update-btn" (click)="onEdit(req)">Update</button>
+          <button class="btn delete-btn" (click)="onDelete(req.id)">Delete</button>
+        </td>
+      </tr>
+      <tr *ngIf="requests.length === 0">
+        <td colspan="7" class="empty-row">No requests yet</td>
+      </tr>
+    </tbody>
+  </table>
+</div>

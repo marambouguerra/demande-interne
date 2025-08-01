@@ -1,0 +1,46 @@
+<app-admin-info-home></app-admin-info-home>
+
+<div class="admin-dashboard-container">
+  <h2>Requests Overview</h2>
+
+  <!-- Dashboard grid items -->
+  <div class="dashboard-grid">
+    <div class="dashboard-item total-requests">
+      <h3>Total Requests: {{ totalRequests }}</h3>
+    </div>
+
+    <div class="dashboard-item resolved">
+      <h3>Resolved: {{ resolvedRequests }} ({{ resolvedPercent }}%)</h3>
+    </div>
+
+    <div class="dashboard-item pending">
+      <h3>Pending: {{ pendingRequests }} ({{ pendingPercent }}%)</h3>
+    </div>
+
+    <div class="dashboard-item in-progress">
+      <h3>In Progress: {{ inProgressRequests }} ({{ inProgressPercent }}%)</h3>
+    </div>
+
+    <div class="dashboard-item today-requests">
+      <h3>Requests Today: {{ requestsToday }}</h3>
+    </div>
+
+    <div class="dashboard-item this-month">
+      <h3>Requests This Month: {{ requestsThisMonth }}</h3>
+    </div>
+
+    <!-- Requests by Type -->
+    <div class="dashboard-item request-type">
+      <h3>Requests by Type:</h3>
+      <ul>
+        <li *ngFor="let type of requestTypes">
+          {{ type.request_type }}:{{ type.count }} 
+        </li>
+      </ul>
+    </div>
+
+    <div class="dashboard-item average-duration">
+      <h3>Average Duration: {{ averageDuration }} days</h3>
+    </div>
+  </div>
+</div>

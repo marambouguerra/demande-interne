@@ -1,0 +1,44 @@
+  <!-- Header + Search + Buttons -->
+  <div class="header-row">
+    <h2 class="title">
+    
+      Requests Overview
+    </h2>
+
+   <div class="controls">
+      <!-- Search -->
+      <input
+        type="text"
+        class="search-box"
+        placeholder="Search…"
+        [(ngModel)]="searchTerm"
+        (ngModelChange)="onSearch($event)"
+      />
+
+    <!-- Filter by Status -->
+<select [(ngModel)]="selectedStatus" (ngModelChange)="applyFilters()" class="filter-select">
+  <option value="">All Status</option>
+  <option value="Pending">Pending</option>
+  <option value="In Progress">In Progress</option>
+</select>
+
+<!-- Filter by Type -->
+<select [(ngModel)]="selectedType" (ngModelChange)="applyFilters()" class="filter-select">
+  <option value="">All Types</option>
+  <option value="Purchase">Purchase</option>
+  <option value="Repair">Repair</option>
+  <option value="Software">Software</option>
+</select>
+
+<!-- Filter by Request Date -->
+<div class="date-filter">
+  <label for="requestDate">Request Date:</label>
+  <input id="requestDate" type="date" [(ngModel)]="selectedRequestDate" (ngModelChange)="applyFilters()" class="filter-date" />
+</div>
+
+<!-- Filter by Expected Date -->
+<div class="date-filter">
+  <label for="expectedDate">Expected Date:</label>
+  <input id="expectedDate" type="date" [(ngModel)]="selectedExpectedDate" (ngModelChange)="applyFilters()" class="filter-date" />
+</div>
+  <button class="btn reset-btn" (click)="resetFilters()">Reset Filters</button>
